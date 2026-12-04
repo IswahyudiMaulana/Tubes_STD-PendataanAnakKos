@@ -8,13 +8,12 @@ using namespace std;
 
 void createListKos(List_kos &L);
 void createListPenghuni(List_penghuni &L);
-bool isEmptyKos(List_kos L);
 bool isEmptyPenghuni(List_penghuni L);
 bool isFullKos(adr_kos K);              // cek semua kamar K->down terisi
 int  kamarKosong(adr_kos K);            // hitung kamar yang belum terisi
 
-adr_kos      createNodeKos(elmKos data);
-adr_penghuni createNodePenghuni(elmPenghuni data);
+adr_kos createElmKos(elmKos data);
+adr_penghuni createElmPenghuni(elmPenghuni data);
 
 // INSERT
 
@@ -26,7 +25,7 @@ void tambahKamar(adr_kos K, elmKamar data);              // tambah kamar baru (k
 // kamar
 
 void checkInPenghuni(adr_kos K, string noKamar, adr_penghuni P);  // isi kamar dengan penghuni
-void checkOutPenghuni(adr_kos K, string noKamar);                 // kosongkan kamar
+void checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p);                 // kosongkan kamar
 
 // DELETE
 
