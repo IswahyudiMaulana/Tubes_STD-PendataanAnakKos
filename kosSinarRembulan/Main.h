@@ -66,9 +66,7 @@ struct elmKamar{
     adr_kamar    next;      // ke kamar berikutnya dalam kos yang sama (turun)
 };
 
-// ============================
 // HEADER LIST
-// ============================
 struct List_kos{
     adr_kos first;
     adr_kos last;
@@ -81,5 +79,4 @@ struct List_penghuni{
     int     jml;
 };
 
-#endif
 #endif // MAIN_H_INCLUDED
