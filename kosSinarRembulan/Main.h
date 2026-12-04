@@ -5,9 +5,9 @@
 
 using namespace std;
 
-typedef struct Kos      *adr_kos;       // node List Parent (List 1: semua kos)
-typedef struct Penghuni *adr_penghuni;  // node List Child  (List 2: semua penghuni)
-typedef struct Kamar    *adr_kamar;     // node penghubung (Kamar)
+typedef struct elmKos      *adr_kos;       // node List Parent (List 1: semua kos)
+typedef struct elmPenghuni *adr_penghuni;  // node List Child  (List 2: semua penghuni)
+typedef struct elmKamar    *adr_kamar;     // node penghubung (Kamar)
 
 // Data
 
@@ -42,7 +42,8 @@ struct Kamar{
     string     nomor;      // nomor/kode kamar, mis. "A1"
     bool       terisi;     // true kalau ada penghuninya
     int        harga;       // harga sewa kamar ini (opsional, bisa beda per kamar)
-    int        time();        
+    int        time();
+    adr_penghuni penghuni;       
 };
 
 // ELM
