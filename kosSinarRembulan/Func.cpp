@@ -287,7 +287,13 @@ int  totalPendapatan(List_kos L){
     return total;
 };           // jumlah pembayaran semua penghuni per kos
 int  jumlahPenghuniDiKos(adr_kos K){
-    
+    int total=0;
+    adr_kamar q = K->down;
+    while(q){
+        if (q->penghuni !=nullptr){
+            total++;
+        }
+    }
 };
 void tampilKomplain(List_penghuni L);
 void tampilSemuaKos(List_kos L);
