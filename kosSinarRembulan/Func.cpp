@@ -163,9 +163,8 @@ void checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p){
 
 void hapusKos(List_kos &L, string namaKos){
     //perlu pengganti
-    adr_kos hapus;
+    adr_kos roomHapus;
     adr_kamar room;
-    adr_kamar roomHapus;
 
     roomHapus = cariKos(L,namaKos);
     if (roomHapus !=nullptr){
@@ -210,7 +209,7 @@ adr_kos cariKos(List_kos L, string namaKos){
         if(P->info.nama ==namaKos ){
             return P;
         }
-        p = p->next;
+        P = P->next;
     }
     return nullptr;
 };
@@ -245,7 +244,7 @@ bool cekAnggotaDiKos(adr_kos K, string namaPenghuni){
     }
 };     // telusuri K->down->next
 
-// ============================
+/* ============================
 // TANGGAL / NUNGGAK (kalau pakai elmTanggal)
 // ============================
 bool isLewat(elmTanggal t1, elmTanggal t2){
@@ -258,7 +257,7 @@ int  selisihBulan(elmTanggal t1, elmTanggal t2){
 };
 elmTanggal getTanggalSekarang(){
     
-};                                  // kalau pakai <ctime>
+};                                  */// kalau pakai <ctime>
 
 /// ============================
 // QUERY / LAPORAN
@@ -272,7 +271,7 @@ int  totalPendapatan(List_kos L){
     Rembulan = L.first;
 
     while(Rembulan != nullptr){
-        room = room->down;
+        room = room->next;
         
         while(room !=nullptr){
             if(room->penghuni !=nullptr){

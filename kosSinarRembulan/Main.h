@@ -42,7 +42,7 @@ struct Kamar{
     string     nomor;      // nomor/kode kamar, mis. "A1"
     bool       terisi;     // true kalau ada penghuninya
     int        harga;       // harga sewa kamar ini (opsional, bisa beda per kamar)
-    int        time();
+    int        time();      //perlu diubah
     adr_penghuni penghuni;       
 };
 
