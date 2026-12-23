@@ -247,9 +247,7 @@ bool cekAnggotaDiKos(adr_kos K, string namaPenghuni){
     }
 };     // telusuri K->down->next
 
-/*/ ============================
-// TANGGAL / NUNGGAK (kalau pakai elmTanggal)
-// ============================
+/*
 bool isLewat(elmTanggal t1, elmTanggal t2){
 
 };                       // t1 setelah t2?

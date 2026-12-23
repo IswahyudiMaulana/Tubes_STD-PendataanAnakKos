@@ -5,7 +5,7 @@
 using namespace std;
 
 int main() {
-    // 1. Inisialisasi List (Parent & Child)
+    // 1. inisiasi
     List_kos LK;
     List_penghuni LP;
     createListKos(LK);
@@ -28,9 +28,9 @@ int main() {
         cout << "11. Hapus Kos\n";
         cout << "12. Hapus Penghuni\n";
         cout << "0. Keluar\n";
-        cout << "Pilih: "; cin >> pilih;
-        cin.ignore();
-
+        cout << "Pilih: "; 
+        cin >> pilih;
+        
         // 2. Logika Percabangan (Menu Handler)
         switch (pilih) {
             case 1: {
@@ -74,7 +74,6 @@ int main() {
                 cout << "Program selesai.\n";
                 break;
             default:
-                cout << "Pilihan tidak valid.\n";
                 break;
         }
 
