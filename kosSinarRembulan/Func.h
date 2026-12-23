@@ -37,7 +37,7 @@ void hapusPenghuni(List_penghuni &L, string namaPenghuni);
 adr_kos      cariKos(List_kos L, string namaKos);
 adr_penghuni cariPenghuni(List_penghuni L, string namaPenghuni);
 bool         cekAnggotaDiKos(adr_kos K, string namaPenghuni);     // telusuri K->down->next
-
+/*
 // ============================
 // TANGGAL / NUNGGAK (kalau pakai elmTanggal)
 // ============================
@@ -56,7 +56,7 @@ void tampilSemuaKos(List_kos L);
 void tampilListKos(List_kos L);
 void tampilListPenghuni(List_penghuni L);
 void tampilAnggotaKos(adr_kos K);
-
+void tampilSarana(Include s);
 
 
 #endif // FUNC_H_INCLUDED
