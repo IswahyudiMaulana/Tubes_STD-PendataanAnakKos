@@ -10,7 +10,7 @@ int main() {
     List_penghuni LP;
     createListKos(LK);
     createListPenghuni(LP);
-
+    Kos data;
     int pilih;
     do {
         // Tampilkan Menu
@@ -34,47 +34,92 @@ int main() {
         // 2. Logika Percabangan (Menu Handler)
         switch (pilih) {
             case 1: {
-                // A. Input Kos
-                break;
+                isiDataKos(data);
+                insertKosLast(LK, data);
+                cout << "Kos berhasil ditambahkan.\n";
             }
             case 2:
                 // B. Input Kamar ke Kos Tertentu
-                break;
+                cout << "Nama Kos: "; cin >> namaKos;
+                K = cariKos(LK, namaKos);
+                if (K == nullptr){
+                    cout << "Kos tidak ditemukan.\n" 
+                }
+                elmKamar data;
+                cout << "Nomor Kamar: "; cin >> data.info.nomor;
+                cout << "Harga: "; cin >> data.info.harga;
+                data.info.terisi = false;
+                tambahKamar(K, data);
+                
             case 3:
                 // C. Input Penghuni Baru
-                break;
+                Penghuni data;
+                cout << "Nama: "; cin >> data.nama;
+                cout << "Pembayaran: "; cin >> data.pembayaran;
+                cout << "Listrik: "; cin >> data.listrik;
+                cout << "Status Bayar (1/0): "; cin >> data.statusBayar;
+                cout << "Komplain (- jika tidak ada): "; cin >> data.komplain;
+                if (data.komplain == "-") data.komplain = "";
+                insertPenghuniLast(LP, data);
+                
             case 4:
                 // D. Check-in
-                break;
+                
             case 5:
                 // E. Check-out
-                break;
+                cout << "Nama Kos: "; cin >> namaKos;
+                cout << "Nomor Kamar: "; cin >> noKamar;
+                cout << "Nama Penghuni: "; cin >> nama;
+                K = cariKos(LK, namaKos);
+                P = cariPenghuni(LP, nama);
+                if (K == nullptr || P == nullptr) { cout << "Data tidak ditemukan.\n";  }
+                if (pilih == 4) checkInPenghuni(K, noKamar, P);
+                else checkOutPenghuni(K, noKamar, P);
             case 6:
-                tampilSemuaKos(LK);
-                break;
+                tampilSemuaKos(LK)
             case 7:
                 tampilListKos(LK);
-                break;
             case 8:
                 tampilListPenghuni(LP);
-                break;
             case 9:
                 // Logika tampil anggota kos
-                break;
+                cout << "Nama Kos: "; cin >> namaKos;
+                tampilAnggotaKos(cariKos(LK, namaKos));
+                
             case 10:
                 tampilKomplain(LP);
-                break;
+                
             case 11:
                 // Hapus Kos
-                break;
+                cout << "Nama Kos: "; cin >> namaKos;
+                K = cariKos(LK, namaKos);
+                if (K == nullptr) { cout << "Kos tidak ditemukan.\n";  }
+                hapusKos(LK, namaKos);
+                if (K->prev != nullptr) { // hapusKos belum menangani tengah/akhir
+                    K->prev->next = K->next;
+                    if (K->next != nullptr) K->next->prev = K->prev;
+                    else LK.last = K->prev;
+                }
+                
             case 12:
                 // Hapus Penghuni
-                break;
+                // hapusPenghuni() bisa crash (cariKamar), jadi dilepas langsung di sini
+                cout << "Nama Penghuni: "; cin >> nama;
+                P = cariPenghuni(LP, nama);
+                if (P == nullptr) { cout << "Penghuni tidak ditemukan.\n";  }
+                if (P->prev != nullptr) P->prev->next = P->next;
+                else LP.first = P->next;
+                if (P->next != nullptr) P->next->prev = P->prev;
+                else LP.last = P->prev;
+                
             case 0:
                 cout << "Program selesai.\n";
-                break;
+                
+            case 0:
+                cout << "Program selesai.\n";
+                
             default:
-                break;
+                cout << "Pilihan tidak valid.\n";
         }
 
     } while (pilih != 0);

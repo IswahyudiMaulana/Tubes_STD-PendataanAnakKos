@@ -12,13 +12,14 @@ bool isEmptyPenghuni(List_penghuni L);
 bool isFullKos(adr_kos K);              // cek semua kamar K->down terisi
 int  kamarKosong(adr_kos K);            // hitung kamar yang belum terisi
 
-adr_kos createElmKos(elmKos data);
-adr_penghuni createElmPenghuni(elmPenghuni data);
+adr_kos createElmKos(Kos data);
+adr_penghuni createElmPenghuni(Penghuni data);
 
 // INSERT
 
-void insertKosLast(List_kos &L, elmKos data);
-void insertPenghuniLast(List_penghuni &L, elmPenghuni data);
+void isiDataKos(Kos &data);
+void insertKosLast(List_kos &L, Kos data);
+void insertPenghuniLast(List_penghuni &L, Penghuni data);
 void tambahKamar(adr_kos K, elmKamar data);              // tambah kamar baru (kosong) di suatu kos
 
 
@@ -30,7 +31,8 @@ void checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p);               
 // DELETE
 
 void hapusKos(List_kos &L, string namaKos);
-void hapusPenghuni(List_penghuni &L, string namaPenghuni);
+void hapusKamar(adr_kos K, string noKamar);
+void hapusPenghuni(List_penghuni &L, List_kos &k, string namaPenghuni);
 
 // SEARCH
 
@@ -38,9 +40,9 @@ adr_kos      cariKos(List_kos L, string namaKos);
 adr_penghuni cariPenghuni(List_penghuni L, string namaPenghuni);
 bool         cekAnggotaDiKos(adr_kos K, string namaPenghuni);     // telusuri K->down->next
 /*
-// ============================
+
 // TANGGAL / NUNGGAK (kalau pakai elmTanggal)
-// ============================
+
 bool isLewat(elmTanggal t1, elmTanggal t2);                       // t1 setelah t2?
 bool isNunggak(elmTanggal jatuhTempo, elmTanggal sekarang, bool sudahBayar);
 int  selisihBulan(elmTanggal t1, elmTanggal t2);
@@ -57,6 +59,7 @@ void tampilListKos(List_kos L);
 void tampilListPenghuni(List_penghuni L);
 void tampilAnggotaKos(adr_kos K);
 void tampilSarana(Include s);
+void isiDataKos(Kos &data);
 
 
 #endif // FUNC_H_INCLUDED
