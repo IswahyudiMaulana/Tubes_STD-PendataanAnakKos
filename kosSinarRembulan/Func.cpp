@@ -261,7 +261,8 @@ int  selisihBulan(elmTanggal t1, elmTanggal t2){
 };
 elmTanggal getTanggalSekarang(){
     
-};*/                              */// kalau pakai <ctime>
+};*/                             
+// kalau pakai <ctime>
 
 int  totalPendapatan(List_kos L){ // jumlah pembayaran semua penghuni per kos
     adr_kos Rembulan;
@@ -296,8 +297,8 @@ int  jumlahPenghuniDiKos(adr_kos K){ // jumlah penghuni di kos
     return total;
 };
 void tampilKomplain(List_penghuni L){ // menampilkan semua komplain yang ada di list penghuni
-    adr_penghuni P;
-    P = L.first;
+    adr_penghuni p;
+    p = L.first;
     while(p!=nullptr){
         if(p->info.komplain != ""){
             cout << "Nama Penghuni: " << p->info.nama << endl;
@@ -306,18 +307,30 @@ void tampilKomplain(List_penghuni L){ // menampilkan semua komplain yang ada di 
         p = p->next;
     }
 };
+void tampilSarana(Include s){
+    string nama[7] = {"AC", "WiFi", "WC Dalam", "Kasur", "Water Heater", "Lemari", "Meja"};
+    bool nilai[7] = {s.ac, s.wifi, s.WC, s.kasur, s.waterHeater, s.lemari, s.meja};
+    cout << "Fasilitas: ";
+    for (int i = 0; i < 7; i++){
+        if (nilai[i]) {
+            cout << ", " << nama[i];
+        }
+    }
+    cout<<endl;
+}
+
 void tampilSemuaKos(List_kos L){ // menampilkan semua kos beserta kamar dan penghuninya
     adr_kos P;
     adr_kamar Q;
 
     P = L.first;
-    while(p!=nullptr){
+    while(P!=nullptr){
         cout << "Nama Kos: " << P->info.nama << endl;
         cout << "Lokasi: " << P->info.lokasi << endl;
         cout << "Kategori: " << P->info.kategori << endl;
         cout << "Kontak: " << P->info.kontak << endl;
         cout << "Jumlah Kamar: " << P->info.jml_kamar << endl;
-        cout << "Sarana: " << P->info.sarana << endl;
+        cout << "Sarana: "; tampilSarana(P->info.sarana); cout << endl;
 
         Q = P->down;
         while(Q!=nullptr){
@@ -350,7 +363,7 @@ void tampilListKos(List_kos L){ // menampilkan semua kos yang ada di list
         cout<<"Kategori: "<<P->info.kategori<<endl;
         cout<<"Kontak: " <<P->info.kontak<<endl;
         cout<<"Jumlah Kamar: "<< P->info.jml_kamar<<endl;
-        cout<<"Sarana: "<<P->info.sarana<<endl;
+        cout<<"Sarana: "; tampilSarana(P->info.sarana); cout << endl;
         P = P->next;
     }
 };
@@ -369,8 +382,8 @@ void tampilListPenghuni(List_penghuni L){ // menampilkan semua penghuni yang ada
 void tampilAnggotaKos(adr_kos K){ // menampilkan semua penghuni yang ada di kos tertentu
     adr_kamar p;
 
-    if(k!=nullptr){
-        p=k->down;
+    if(K!=nullptr){
+        p=K->down;
         while(p!=nullptr){
             if(p->penghuni !=nullptr){
                 cout<<"Nama Penghuni: "<<p->penghuni->info.nama<<endl;
@@ -390,4 +403,4 @@ void tampilAnggotaKos(adr_kos K){ // menampilkan semua penghuni yang ada di kos 
     }else{
         cout<<"Kos tidak terdapat penghuni."<<endl;
     }
-};
+    };
