@@ -38,7 +38,7 @@ adr_kos      cariKos(List_kos L, string namaKos);
 adr_penghuni cariPenghuni(List_penghuni L, string namaPenghuni);
 bool         cekAnggotaDiKos(adr_kos K, string namaPenghuni);     // telusuri K->down->next
 
-/*/ ============================
+// ============================
 // TANGGAL / NUNGGAK (kalau pakai elmTanggal)
 // ============================
 bool isLewat(elmTanggal t1, elmTanggal t2);                       // t1 setelah t2?

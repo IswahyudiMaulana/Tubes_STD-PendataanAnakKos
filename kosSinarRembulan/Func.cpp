@@ -90,19 +90,21 @@ void insertKosLast(List_kos &L, Kos data){
         L.last -> next ; p;
         L.last = p; 
     }
+    L.jml++;
 };
 void insertPenghuniLast(List_penghuni &L, Penghuni data){
     adr_penghuni p;
     
     p = createElmPenghuni(data);
     if (isEmptyPenghuni(L)){
-        L.first = nullptr;
-        L.last = nullptr;
+        L.first = p;
+        L.last = p;
     }else {
         p->prev = L.last;
         L.last->next = p;
         L.last = p;
     }
+    L.jml++;
 };
 void tambahKamar(adr_kos K, elmKamar data){
     if (K == nullptr) return;
@@ -205,6 +207,7 @@ void hapusPenghuni(List_penghuni &L, string namaPenghuni){
 adr_kos cariKos(List_kos L, string namaKos){
     adr_kos P;
 
+    P=L.first;
     while(P!=nullptr){
         if(P->info.nama ==namaKos ){
             return P;
@@ -216,6 +219,7 @@ adr_kos cariKos(List_kos L, string namaKos){
 adr_penghuni cariPenghuni(List_penghuni L, string namaPenghuni){
     adr_penghuni p;
 
+    p = L.first;
     while (p != nullptr){
         if (p->info.nama == namaPenghuni){
             return p;
@@ -230,7 +234,6 @@ bool cekAnggotaDiKos(adr_kos K, string namaPenghuni){
 
     if(K!=nullptr){
         P = K->down;
-        
         while (P !=nullptr){
             if (P ->penghuni !=nullptr){
                 if(P->penghuni->info.nama == namaPenghuni){
@@ -244,7 +247,7 @@ bool cekAnggotaDiKos(adr_kos K, string namaPenghuni){
     }
 };     // telusuri K->down->next
 
-/* ============================
+/*/ ============================
 // TANGGAL / NUNGGAK (kalau pakai elmTanggal)
 // ============================
 bool isLewat(elmTanggal t1, elmTanggal t2){
@@ -254,10 +257,11 @@ bool isNunggak(elmTanggal jatuhTempo, elmTanggal sekarang, bool sudahBayar){
 
 };
 int  selisihBulan(elmTanggal t1, elmTanggal t2){
+
 };
 elmTanggal getTanggalSekarang(){
     
-};                                  */// kalau pakai <ctime>
+};*/                              */// kalau pakai <ctime>
 
 /// ============================
 // QUERY / LAPORAN
@@ -271,7 +275,7 @@ int  totalPendapatan(List_kos L){
     Rembulan = L.first;
 
     while(Rembulan != nullptr){
-        room = room->next;
+        room = Rembulan->down;
         
         while(room !=nullptr){
             if(room->penghuni !=nullptr){
@@ -286,7 +290,7 @@ int  totalPendapatan(List_kos L){
     }
     return total;
 };           // jumlah pembayaran semua penghuni per kos
-int  jumlahPenghuniDiKos(adr_kos K){
+int  jumlahPenghuniDiKos(adr_kos K){ // jumlah penghuni di kos
     int total=0;
     adr_kamar q = K->down;
     while(q){
@@ -294,16 +298,101 @@ int  jumlahPenghuniDiKos(adr_kos K){
             total++;
         }
     }
+    return total;
 };
-void tampilKomplain(List_penghuni L);
-void tampilSemuaKos(List_kos L);
+void tampilKomplain(List_penghuni L){ // menampilkan semua komplain yang ada di list penghuni
+    adr_penghuni P;
+    P = L.first;
+    while(p!=nullptr){
+        if(p->info.komplain != ""){
+            cout << "Nama Penghuni: " << p->info.nama << endl;
+            cout << "Komplain: " << p->info.komplain << endl;
+        }
+        p = p->next;
+    }
+};
+void tampilSemuaKos(List_kos L){ // menampilkan semua kos beserta kamar dan penghuninya
+    adr_kos P;
+    adr_kamar Q;
 
-// ============================
-// PRINT / TRAVERSE (debug)
-// ============================
-void tampilListKos(List_kos L);
-void tampilListPenghuni(List_penghuni L);
-void tampilAnggotaKos(adr_kos K);
+    P = L.first;
+    while(p!=nullptr){
+        cout << "Nama Kos: " << P->info.nama << endl;
+        cout << "Lokasi: " << P->info.lokasi << endl;
+        cout << "Kategori: " << P->info.kategori << endl;
+        cout << "Kontak: " << P->info.kontak << endl;
+        cout << "Jumlah Kamar: " << P->info.jml_kamar << endl;
+        cout << "Sarana: " << P->info.sarana << endl;
+
+        Q = P->down;
+        while(Q!=nullptr){
+            cout << "\nNomor Kamar: " << Q->info.nomor << endl;
+            cout << "Terisi: " << (Q->info.terisi ? "Ya" : "Tidak") << endl;
+            cout << "Harga: " << Q->info.harga << endl;
+            if(Q->penghuni != nullptr){
+                cout << "Nama Penghuni: " << Q->penghuni->info.nama << endl;
+                cout << "Pembayaran: " << Q->penghuni->info.pembayaran << endl;
+                cout << "Listrik: " << Q->penghuni->info.listrik << endl;
+                if(Q->penghuni->info.statusBayar == false){
+                    cout << "Status Bayar: Belum Bayar" << endl;
+                }else{
+                    cout << "Status Bayar: Sudah Bayar" << endl;
+                }
+            }
+            Q = Q->next;
+        }
+        P = P->next;
+    }
+};
 
 
+void tampilListKos(List_kos L){ // menampilkan semua kos yang ada di list
+    adr_kos P;
+    P = L.first;
+    while(P!=nullptr){
+        cout<<"Nama Kos: "<<P->info.nama<<endl;
+        cout<<"Lokasi: "<<P->info.lokasi<<endl;
+        cout<<"Kategori: "<<P->info.kategori<<endl;
+        cout<<"Kontak: " <<P->info.kontak<<endl;
+        cout<<"Jumlah Kamar: "<< P->info.jml_kamar<<endl;
+        cout<<"Sarana: "<<P->info.sarana<<endl;
+        P = P->next;
+    }
+};
+void tampilListPenghuni(List_penghuni L){ // menampilkan semua penghuni yang ada di list
+    adr_penghuni P;
+    P = L.first;
+    while(P!=nullptr){
+        cout<<"Nama Penghuni: "<<P->info.nama<<endl;
+        cout<<"Komplain: "<<P->info.komplain<<endl;
+        cout<<"Pembayaran: "<<P->info.pembayaran<<endl;
+        cout<<"Listrik: "<<P->info.listrik<<endl;
+        cout<<"Status Bayar: "<<(P->info.statusBayar ? "Sudah Bayar" : "Belum Bayar")<<endl;
+        P = P->next;
+    }
+};
+void tampilAnggotaKos(adr_kos K){ // menampilkan semua penghuni yang ada di kos tertentu
+    adr_kamar p;
 
+    if(k!=nullptr){
+        p=k->down;
+        while(p!=nullptr){
+            if(p->penghuni !=nullptr){
+                cout<<"Nama Penghuni: "<<p->penghuni->info.nama<<endl;
+                cout<<"Komplain: "<<p->penghuni->info.komplain<<endl;
+                cout<<"Pembayaran: "<<p->penghuni->info.pembayaran<<endl;
+                cout<<"Listrik: "<<p->penghuni->info.listrik<<endl;
+                if(p->penghuni->info.statusBayar == false){
+                    cout<<"Status Bayar: Belum Bayar"<<endl;    
+                }else{
+                    cout<<"Status Bayar: Sudah Bayar"<<endl;
+                }
+            }else{
+                cout<<"Kamar "<<p->info.nomor<<" kosong."<<endl;
+            }
+            p=p->next;
+        }
+    }else{
+        cout<<"Kos tidak terdapat penghuni."<<endl;
+    }
+};
