@@ -263,17 +263,13 @@ elmTanggal getTanggalSekarang(){
     
 };*/                              */// kalau pakai <ctime>
 
-/// ============================
-// QUERY / LAPORAN
-// ============================
-int  totalPendapatan(List_kos L){
+int  totalPendapatan(List_kos L){ // jumlah pembayaran semua penghuni per kos
     adr_kos Rembulan;
     adr_kamar room;
     int total;
 
     total = 0;
     Rembulan = L.first;
-
     while(Rembulan != nullptr){
         room = Rembulan->down;
         
@@ -284,7 +280,6 @@ int  totalPendapatan(List_kos L){
                 }
             }
             room = room->next;
-
         }
         room = room ->next;
     }
