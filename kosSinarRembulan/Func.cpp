@@ -453,22 +453,11 @@ bool isNunggak(Penghuni data){
     }
 };
 
-/*bool isLewat(elmTanggal t1, elmTanggal t2){
-
-};                       // t1 setelah t2?
-/*int  selisihBulan(elmTanggal t1, elmTanggal t2){
-
-};
-elmTanggal getTanggalSekarang(){
-    
-};                           
-// kalau pakai <ctime>*/
-
 int  totalPendapatan(List_kos L){ // jumlah pembayaran semua penghuni per kos
     adr_kos Rembulan;
     adr_kamar room;
     int total;
-
+    
     total = 0;
     Rembulan = L.first;
     while(Rembulan != nullptr){
@@ -490,7 +479,7 @@ int jumlahPenghuniDiKos(adr_kos K){
     if (K == nullptr) {
         return 0;
     }
-
+    
     int total = 0;
     adr_kamar q = K->down;
     while (q != nullptr) {
@@ -527,7 +516,7 @@ void tampilSarana(Include s){
 void tampilSemuaKos(List_kos L){
     adr_kos P;
     adr_kamar Q;
-
+    
     P = L.first;
     while(P!=nullptr){
         cout << "_________________________________" << endl;
@@ -537,7 +526,7 @@ void tampilSemuaKos(List_kos L){
         cout << "Kontak: " << P->info.kontak << endl;
         cout << "Jumlah Kamar: " << P->info.jml_kamar << endl;
         tampilSarana(P->info.sarana);
-
+        
         Q = P->down;
         while(Q!=nullptr){
             cout << "\nNomor Kamar: " << Q->info.nomor << endl;
@@ -593,7 +582,7 @@ void tampilListPenghuni(List_penghuni L){
 
 void tampilAnggotaKos(adr_kos K){ // menampilkan semua penghuni yang ada di kos tertentu
     adr_kamar p;
-
+    
     if(K!=nullptr){
         p=K->down;
         while(p!=nullptr){
@@ -615,4 +604,15 @@ void tampilAnggotaKos(adr_kos K){ // menampilkan semua penghuni yang ada di kos 
     }else{
         cout<<"Kos tidak terdapat penghuni."<<endl;
     } 
+    
 };
+/*bool isLewat(elmTanggal t1, elmTanggal t2){
+
+};                       // t1 setelah t2?
+/*int  selisihBulan(elmTanggal t1, elmTanggal t2){
+
+};
+elmTanggal getTanggalSekarang(){
+    
+};                           
+// kalau pakai <ctime>*/
