@@ -24,17 +24,25 @@ bool isEmptyPenghuni(List_penghuni L){
 };
 bool isFullKos(adr_kos K){
     adr_kamar p;
-    p = K->down;
-    while (p  && p->info.terisi != false){
-        p = p->next;
-    }
-    if (p == nullptr){
-        return true;
-    }else{
+
+    if (K == nullptr || K->down == nullptr){
         return false;
     }
-}              
+
+    p = K->down;
+    while (p != nullptr){
+        if (p->info.terisi == false){
+            return false;
+        }
+        p = p->next;
+    }
+
+    return true;
+}        
 int  kamarKosong(adr_kos K){
+    if (K == nullptr) {
+        return 0;
+    }
     int total = 0;
     adr_kamar p;
     p = K->down;
@@ -179,28 +187,42 @@ void tambahKamar(adr_kos K, elmKamar data){
         }
         q->next = p;
     }
+    K->info.jml_kamar++;
 }             // tambah kamar baru (kosong) di suatu kos
 
 // kamar
 
-void checkInPenghuni(adr_kos K, string noKamar, adr_penghuni P){
-    if (K != nullptr && P != nullptr){
-        adr_kamar Room = cariKamarByNomor(K, noKamar);
-        if (Room != nullptr && Room->info.terisi == false){
-            Room->penghuni = P;
-            Room->info.terisi = true;
-        }
+bool checkInPenghuni(List_kos LK, adr_kos K, string noKamar, adr_penghuni P){
+    if (K == nullptr || P == nullptr) {
+        return false;
     }
-};  // isi kamar dengan penghuni
-void checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p){
-    if (K != nullptr && p != nullptr){
-        adr_kamar Room = cariKamarByNomor(K, noKamar);
-        if (Room != nullptr && Room->info.terisi == true){
-            Room->penghuni = nullptr;
-            Room->info.terisi = false;
-        }
+    if (cariKamar(LK, P->info.nama) != nullptr) {
+        cout << "Penghuni sudah menempati kamar lain.\n";
+        return false;
     }
-};                 // kosongkan kamar
+
+    adr_kamar Room = cariKamarByNomor(K, noKamar);
+    if (Room != nullptr && !Room->info.terisi) {
+        Room->penghuni = P;
+        Room->info.terisi = true;
+        return true;
+    }
+    return false;
+}
+
+bool checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p){
+    if (K == nullptr || p == nullptr) {
+        return false;
+    }
+
+    adr_kamar Room = cariKamarByNomor(K, noKamar);
+    if (Room != nullptr && Room->info.terisi && Room->penghuni == p) {
+        Room->penghuni = nullptr;
+        Room->info.terisi = false;
+        return true;
+    }
+    return false;
+}
 
 // DELETE
 
@@ -220,8 +242,9 @@ void hapusKamar(adr_kos K, string noKamar) {
                 prec->next = P->next;
             }
             P->next = nullptr;
+            K->info.jml_kamar--;
+            delete P;
         }
-        delete P;
     }
 }
 
@@ -269,32 +292,32 @@ void hapusPenghuni(List_penghuni &L, List_kos &k, string namaPenghuni){
 
     kamar = cariKamar(k, namaPenghuni);
     hapus = cariPenghuni(L, namaPenghuni);
-    if(kamar !=nullptr){
-        if (hapus != nullptr){
-            if (hapus == L.first && hapus == L.last){
-                L.first = nullptr;
-                L.last = nullptr;
-            } else if (hapus == L.first){
-                L.first = hapus->next;
-                L.first->prev = nullptr;
-            } else if (hapus == L.last){
-                L.last = hapus->prev;
-                L.last->next = nullptr;
-            } else {
-                hapus->prev->next = hapus->next;
-                hapus->next->prev = hapus->prev;
-            }
-            hapus->next = nullptr;
-            hapus->prev = nullptr;
+    if (hapus != nullptr){
+        if (kamar != nullptr){
             kamar->penghuni = nullptr;
             kamar->info.terisi = false;
         }
-    }else{
-           cout<<"Bukan penghuni Kos."<<endl;
+        if (hapus == L.first && hapus == L.last){
+            L.first = nullptr;
+            L.last = nullptr;
+        } else if (hapus == L.first){
+            L.first = hapus->next;
+            L.first->prev = nullptr;
+        } else if (hapus == L.last){
+            L.last = hapus->prev;
+            L.last->next = nullptr;
+        } else {
+            hapus->prev->next = hapus->next;
+            hapus->next->prev = hapus->prev;
+        }
+        hapus->next = nullptr;
+        hapus->prev = nullptr;
+        delete hapus;
+        L.jml--;
+    } else {
+        cout << "Bukan penghuni Kos." << endl;
     }
-    //delete / dealokasi
-};
-
+}
 // SEARCH
 
 adr_kos cariKos(List_kos L, string namaKos){
@@ -464,20 +487,21 @@ int  totalPendapatan(List_kos L){ // jumlah pembayaran semua penghuni per kos
     }
     return total;
 };           // jumlah pembayaran semua penghuni per kos
-int jumlahPenghuniDiKos(adr_kos K){ 
-    // jumlah penghuni di kos perlu ada pengecekan awal k == null
+int jumlahPenghuniDiKos(adr_kos K){
+    if (K == nullptr) {
+        return 0;
+    }
+
     int total = 0;
     adr_kamar q = K->down;
-    if (K == nullptr){
-        while(q){
-            if (q->penghuni !=nullptr){
-                total++;
-            }
-            q=q->next;
+    while (q != nullptr) {
+        if (q->penghuni != nullptr) {
+            total++;
         }
+        q = q->next;
     }
     return total;
-};
+}
 void tampilKomplain(List_penghuni L){ // menampilkan semua komplain yang ada di list penghuni
     adr_penghuni p;
     p = L.first;

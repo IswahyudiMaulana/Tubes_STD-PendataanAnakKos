@@ -25,8 +25,8 @@ void tambahKamar(adr_kos K, elmKamar data);              // tambah kamar baru (k
 
 // kamar
 
-void checkInPenghuni(adr_kos K, string noKamar, adr_penghuni P);  // isi kamar dengan penghuni
-void checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p);                 // kosongkan kamar
+bool checkInPenghuni(List_kos LK, adr_kos K, string noKamar, adr_penghuni P);  // isi kamar dengan penghuni // return bool untuk mengecek apakah hasilnya berhasil atau gagal
+bool checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p);  // kosongkan kamar / return bool untuk mengecek apakah hasilnya berhasil atau gagal
 
 // DELETE
 void hapusSemuaKamar(adr_kos K);
@@ -47,18 +47,8 @@ void         cariKosByLokasi(List_kos L, string lokasi);           // tampilkan 
 void         cariKosByKategori(List_kos L, string kategori);       // tampilkan semua kos dengan kategori tertentu
 void         tampilPenghuniNunggak(List_penghuni L);               // tampilkan semua penghuni yang belum bayar
 bool         isNunggak(Penghuni data);
-/*
 
-// TANGGAL / NUNGGAK (kalau pakai elmTanggal)
-
-bool isLewat(elmTanggal t1, elmTanggal t2);                       // t1 setelah t2?
-bool isNunggak(elmTanggal jatuhTempo, elmTanggal sekarang, bool sudahBayar);
-int  selisihBulan(elmTanggal t1, elmTanggal t2);
-elmTanggal getTanggalSekarang();                                  // kalau pakai <ctime>
-
-*/
-// Print data + debug
-
+//
 int  totalPendapatan(List_kos L);           // jumlah pembayaran semua penghuni per kos
 int  jumlahPenghuniDiKos(adr_kos K);
 void tampilKomplain(List_penghuni L);
@@ -71,3 +61,14 @@ void isiDataKos(Kos &data);
 
 
 #endif // FUNC_H_INCLUDED
+/*
+
+// TANGGAL / NUNGGAK (kalau pakai elmTanggal)
+
+bool isLewat(elmTanggal t1, elmTanggal t2);                       // t1 setelah t2?
+bool isNunggak(elmTanggal jatuhTempo, elmTanggal sekarang, bool sudahBayar);
+int  selisihBulan(elmTanggal t1, elmTanggal t2);
+elmTanggal getTanggalSekarang();                                  // kalau pakai <ctime>
+
+*/
+// Print data + debug

@@ -35,7 +35,7 @@ void isiDataDummy(List_kos &LK, List_penghuni &LP){
     k1.lokasi = "Sukabirus";
     k1.kategori = "Putra";
     k1.kontak = "085721094832";
-    k1.jml_kamar = 2;
+    k1.jml_kamar = 0;
     k1.sarana = {true, true, true, true, false, true, true};
     adr_kos pKos1 = createElmKos(k1);
     tambahKosKeList(LK, pKos1);
@@ -57,7 +57,7 @@ void isiDataDummy(List_kos &LK, List_penghuni &LP){
     k2.lokasi = "Sukapura";
     k2.kategori = "Putri";
     k2.kontak = "082114559012";
-    k2.jml_kamar = 1;
+    k2.jml_kamar = 0;
     k2.sarana = {false, true, false, true, false, false, false};
     adr_kos pKos2 = createElmKos(k2);
     tambahKosKeList(LK, pKos2);
@@ -95,9 +95,9 @@ void isiDataDummy(List_kos &LK, List_penghuni &LP){
     adr_penghuni r = createElmPenghuni(h3);
     tambahPenghuniKeList(LP, r);
 
-    checkInPenghuni(pKos1, "101", p);
-    checkInPenghuni(pKos1, "102", q);
-    checkInPenghuni(pKos2, "201", r);
+    checkInPenghuni(LK, pKos1, "101", p);
+    checkInPenghuni(LK, pKos1, "102", q);
+    checkInPenghuni(LK, pKos2, "201", r);
 }
 
 int main() {
@@ -150,11 +150,20 @@ int main() {
                     cout << "Kos tidak ditemukan.\n";
                 } else {
                     elmKamar dataKamar;
-                    cout << "Nomor Kamar: "; cin >> dataKamar.info.nomor;
-                    cout << "Harga: "; cin >> dataKamar.info.harga;
-                    dataKamar.info.terisi = false;
-                    tambahKamar(K, dataKamar);
-                    cout << "Kamar berhasil ditambahkan.\n";
+                    cout << "Nomor Kamar: ";
+                    cin >> dataKamar.info.nomor;
+
+                    if (cariKamarByNomor(K, dataKamar.info.nomor) != nullptr){
+                        cout << "Nomor kamar sudah digunakan di kos tersebut.\n";
+                    } else {
+                        cout << "Harga: ";
+                        cin >> dataKamar.info.harga;
+
+                        dataKamar.info.terisi = false;
+                        tambahKamar(K, dataKamar);
+
+                        cout << "Kamar berhasil ditambahkan.\n";
+                    }
                 }
                 break;
             }
@@ -178,10 +187,11 @@ int main() {
                 adr_penghuni P = cariPenghuni(LP, namaPenghuni);
 
                 if (K == nullptr || P == nullptr) {
-                    cout << "Data tidak ditemukan.\n";
-                } else {
-                    checkInPenghuni(K, noKamar, P);
+                    cout << "Data kos atau penghuni tidak ditemukan.\n";
+                } else if (checkInPenghuni(LK, K, noKamar, P)) {
                     cout << "Check-in berhasil.\n";
+                } else {
+                    cout << "Check-in gagal (kamar tidak ditemukan atau sudah terisi).\n";
                 }
                 break;
             }
@@ -197,10 +207,11 @@ int main() {
                 adr_penghuni P = cariPenghuni(LP, namaPenghuni);
 
                 if (K == nullptr || P == nullptr) {
-                    cout << "Data tidak ditemukan.\n";
-                } else {
-                    checkOutPenghuni(K, noKamar, P);
+                    cout << "Data kos atau penghuni tidak ditemukan.\n";
+                } else if (checkOutPenghuni(K, noKamar, P)) {
                     cout << "Check-out berhasil.\n";
+                } else {
+                    cout << "Check-out gagal.\n";
                 }
                 break;
             }
