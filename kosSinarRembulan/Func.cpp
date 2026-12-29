@@ -96,8 +96,7 @@ void isiDataKos(Kos &data) {
     cin >> data.kategori;
     cout << "Kontak: "; 
     cin >> data.kontak;
-    cout << "Jumlah Kamar: "; 
-    cin >> data.jml_kamar;
+    data.jml_kamar = 0;
     
     cout << "--- Input Sarana (1=Ya, 0=Tidak) ---" << endl;
     cout << "AC: "; 
