@@ -501,18 +501,19 @@ void tampilSarana(Include s){
     cout<<endl;
 }
 
-void tampilSemuaKos(List_kos L){ // menampilkan semua kos beserta kamar dan penghuninya
+void tampilSemuaKos(List_kos L){
     adr_kos P;
     adr_kamar Q;
 
     P = L.first;
     while(P!=nullptr){
+        cout << "_________________________________" << endl;
         cout << "Nama Kos: " << P->info.nama << endl;
         cout << "Lokasi: " << P->info.lokasi << endl;
         cout << "Kategori: " << P->info.kategori << endl;
         cout << "Kontak: " << P->info.kontak << endl;
         cout << "Jumlah Kamar: " << P->info.jml_kamar << endl;
-        cout << "Sarana: "; tampilSarana(P->info.sarana); cout << endl;
+        tampilSarana(P->info.sarana);
 
         Q = P->down;
         while(Q!=nullptr){
@@ -531,8 +532,10 @@ void tampilSemuaKos(List_kos L){ // menampilkan semua kos beserta kamar dan peng
             }
             Q = Q->next;
         }
+        cout << endl;
         P = P->next;
     }
+    cout << "_________________________________" << endl;
 };
 
 
@@ -549,18 +552,22 @@ void tampilListKos(List_kos L){ // menampilkan semua kos yang ada di list
         P = P->next;
     }
 };
-void tampilListPenghuni(List_penghuni L){ // menampilkan semua penghuni yang ada di list
+
+void tampilListPenghuni(List_penghuni L){
     adr_penghuni P;
     P = L.first;
     while(P!=nullptr){
-        cout<<"Nama Penghuni: "<<P->info.nama<<endl;
-        cout<<"Komplain: "<<P->info.komplain<<endl;
-        cout<<"Pembayaran: "<<P->info.pembayaran<<endl;
-        cout<<"Listrik: "<<P->info.listrik<<endl;
-        cout<<"Status Bayar: "<<(P->info.statusBayar ? "Sudah Bayar" : "Belum Bayar")<<endl;
+        cout << "_________________________________" << endl;
+        cout << "Nama Penghuni: " << P->info.nama << endl;
+        cout << "Komplain: " << (P->info.komplain == "" ? "-" : P->info.komplain) << endl;
+        cout << "Pembayaran: " << P->info.pembayaran << endl;
+        cout << "Listrik: " << P->info.listrik << endl;
+        cout << "Status Bayar: " << (P->info.statusBayar ? "Sudah Bayar" : "Belum Bayar") << endl;
         P = P->next;
     }
+    cout << "_________________________________" << endl;
 };
+
 void tampilAnggotaKos(adr_kos K){ // menampilkan semua penghuni yang ada di kos tertentu
     adr_kamar p;
 
