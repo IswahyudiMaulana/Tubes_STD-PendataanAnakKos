@@ -37,9 +37,16 @@ void hapusPenghuni(List_penghuni &L, List_kos &k, string namaPenghuni);
 // SEARCH
 
 adr_kos      cariKos(List_kos L, string namaKos);
-adr_kamar    cariKamar(List_kos L, string namaPenghuni);
+adr_kamar    cariKamar(List_kos L, string namaPenghuni);           // cari kamar di SELURUH kos berdasarkan nama penghuninya
+adr_kamar    cariKamarByNomor(adr_kos K, string noKamar);          // cari kamar di SATU kos berdasarkan nomor kamar
 adr_penghuni cariPenghuni(List_penghuni L, string namaPenghuni);
 bool         cekAnggotaDiKos(adr_kos K, string namaPenghuni);     // telusuri K->down->next
+bool         isNamaKosTerpakai(List_kos L, string namaKos);        // cek duplikat nama kos sebelum insert
+bool         isNamaPenghuniTerpakai(List_penghuni L, string namaPenghuni); // cek duplikat nama penghuni sebelum insert
+void         cariKosByLokasi(List_kos L, string lokasi);           // tampilkan semua kos di lokasi tertentu
+void         cariKosByKategori(List_kos L, string kategori);       // tampilkan semua kos dengan kategori tertentu
+void         tampilPenghuniNunggak(List_penghuni L);               // tampilkan semua penghuni yang belum bayar
+bool         isNunggak(Penghuni data);
 /*
 
 // TANGGAL / NUNGGAK (kalau pakai elmTanggal)
