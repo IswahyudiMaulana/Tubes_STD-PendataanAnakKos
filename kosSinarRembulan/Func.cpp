@@ -22,16 +22,16 @@ bool isEmptyKos(List_kos L){
 bool isEmptyPenghuni(List_penghuni L){
     return (L.first == nullptr);
 };
-bool isFullkos(adr_kos K){
+bool isFullKos(adr_kos K){
     adr_kamar p;
     p = K->down;
     while (p  && p->info.terisi != false){
         p = p->next;
     }
     if (p == nullptr){
-        return false;
-    }else{
         return true;
+    }else{
+        return false;
     }
 }              
 int  kamarKosong(adr_kos K){
@@ -39,7 +39,7 @@ int  kamarKosong(adr_kos K){
     adr_kamar p;
     p = K->down;
     while (p){
-        if (p->info.terisi){
+        if (!(p->info.terisi)){
             total++;
         }
         p = p->next;
@@ -131,7 +131,7 @@ void insertKosLast(List_kos &L, Kos data){
         L.last = p;
     }else{
         p->prev=L.last;
-        L.last -> next ; p;
+        L.last->next = p;
         L.last = p; 
     }
     L.jml++;
@@ -173,7 +173,7 @@ void tambahKamar(adr_kos K, elmKamar data){
 
 void checkInPenghuni(adr_kos K, string noKamar, adr_penghuni P){
     adr_kamar Room;
-    if (Room != nullptr && P != nullptr){
+    if (K != nullptr && P != nullptr){
         Room = K->down;
 
         while (Room != nullptr){
@@ -190,7 +190,7 @@ void checkInPenghuni(adr_kos K, string noKamar, adr_penghuni P){
 void checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p){
     adr_kamar Room;
 
-    if (Room != nullptr && p != nullptr){
+    if (K != nullptr && p != nullptr){
         Room = K->down;
 
         while (Room != nullptr){
@@ -208,7 +208,7 @@ void checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p){
 // DELETE
 
 void hapusKamar(adr_kos K, string noKamar) {
-    if (K == nullptr || K->down == nullptr) {
+    if (K != nullptr && K->down != nullptr) {
         adr_kamar P = K->down;
         adr_kamar prec = nullptr;
 
@@ -227,6 +227,18 @@ void hapusKamar(adr_kos K, string noKamar) {
         delete P;
     }
 }
+
+void hapusSemuaKamar(adr_kos K){
+    if (K == nullptr) return;
+    adr_kamar room = K->down;
+    while (room != nullptr){
+        adr_kamar nextRoom = room->next;
+        delete room;
+        room = nextRoom;
+    }
+    K->down = nullptr;
+}
+
 void hapusKos(List_kos &L, string namaKos){
     //perlu pengganti penghapus child
     adr_kos roomHapus;
@@ -234,13 +246,23 @@ void hapusKos(List_kos &L, string namaKos){
 
     roomHapus = cariKos(L,namaKos);
     if (roomHapus !=nullptr){
+        hapusSemuaKamar(roomHapus);
         if(roomHapus == L.first && roomHapus ==L.last){
             L.first = nullptr;
             L.last = nullptr;
         }else if(roomHapus == L.first){
             L.first = roomHapus->next;
             L.first->prev = nullptr;
+        }else if (roomHapus == L.last){
+            L.last = roomHapus->prev;
+            L.last->next = nullptr;
+        } else {
+            roomHapus->prev->next = roomHapus->next;
+            roomHapus->next->prev = roomHapus->prev;
         }
+        roomHapus->next = nullptr;
+        roomHapus->prev = nullptr;
+        L.jml--;
     }
     //delete / dealokasi
 };
@@ -267,6 +289,8 @@ void hapusPenghuni(List_penghuni &L, List_kos &k, string namaPenghuni){
             }
             hapus->next = nullptr;
             hapus->prev = nullptr;
+            kamar->penghuni = nullptr;
+            kamar->info.terisi = false;
         }
     }else{
            cout<<"Bukan penghuni Kos."<<endl;
@@ -289,7 +313,7 @@ adr_kos cariKos(List_kos L, string namaKos){
     return nullptr;
 };
 adr_kamar cariKamar(List_kos L, string namaPenghuni){
-    adr_kamar p;
+    adr_kamar p = nullptr;
     adr_kos q;
     bool ketemu = false;
     q = L.first;
@@ -332,12 +356,11 @@ bool cekAnggotaDiKos(adr_kos K, string namaPenghuni){
             }
             P=P->next;
         }
-    }else {
         return false;
     }
 };     // telusuri K->down->next
 bool isNunggak(Penghuni data){
-    if (data.pembayaran == false){
+    if (data.statusBayar == false){
         return true;
     }else{
         return false;
@@ -373,11 +396,12 @@ int  totalPendapatan(List_kos L){ // jumlah pembayaran semua penghuni per kos
             }
             room = room->next;
         }
-        room = room ->next;
+        Rembulan = Rembulan->next;
     }
     return total;
 };           // jumlah pembayaran semua penghuni per kos
-int jumlahPenghuniDiKos(adr_kos K){ // jumlah penghuni di kos
+int jumlahPenghuniDiKos(adr_kos K){ 
+    // jumlah penghuni di kos perlu ada pengecekan awal k == null
     int total=0;
     adr_kamar q = K->down;
     while(q){

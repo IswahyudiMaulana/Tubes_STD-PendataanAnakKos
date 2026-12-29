@@ -29,7 +29,7 @@ void checkInPenghuni(adr_kos K, string noKamar, adr_penghuni P);  // isi kamar d
 void checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p);                 // kosongkan kamar
 
 // DELETE
-
+void hapusSemuaKamar(adr_kos K);
 void hapusKos(List_kos &L, string namaKos);
 void hapusKamar(adr_kos K, string noKamar);
 void hapusPenghuni(List_penghuni &L, List_kos &k, string namaPenghuni);
