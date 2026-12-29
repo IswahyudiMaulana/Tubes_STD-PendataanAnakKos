@@ -358,6 +358,7 @@ bool cekAnggotaDiKos(adr_kos K, string namaPenghuni){
         }
         return false;
     }
+    return false;
 };     // telusuri K->down->next
 bool isNunggak(Penghuni data){
     if (data.statusBayar == false){
@@ -402,13 +403,15 @@ int  totalPendapatan(List_kos L){ // jumlah pembayaran semua penghuni per kos
 };           // jumlah pembayaran semua penghuni per kos
 int jumlahPenghuniDiKos(adr_kos K){ 
     // jumlah penghuni di kos perlu ada pengecekan awal k == null
-    int total=0;
+    int total = 0;
     adr_kamar q = K->down;
-    while(q){
-        if (q->penghuni !=nullptr){
-            total++;
+    if (K == nullptr){
+        while(q){
+            if (q->penghuni !=nullptr){
+                total++;
+            }
+            q=q->next;
         }
-        q=q->next;
     }
     return total;
 };

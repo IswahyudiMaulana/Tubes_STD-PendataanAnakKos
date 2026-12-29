@@ -37,6 +37,7 @@ void hapusPenghuni(List_penghuni &L, List_kos &k, string namaPenghuni);
 // SEARCH
 
 adr_kos      cariKos(List_kos L, string namaKos);
+adr_kamar    cariKamar(List_kos L, string namaPenghuni);
 adr_penghuni cariPenghuni(List_penghuni L, string namaPenghuni);
 bool         cekAnggotaDiKos(adr_kos K, string namaPenghuni);     // telusuri K->down->next
 /*
