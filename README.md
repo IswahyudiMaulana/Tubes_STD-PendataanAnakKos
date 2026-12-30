@@ -22,4 +22,6 @@ Setiap kamar dalam list kamar memiliki pointer ke penghuni jika kamar tersebut t
 
 ## Arsitektur / Model Linked List (MLL)
 
+![](./DIAGRAM.jpeg)
+
 Program menggunakan menu berbasis switch-case untuk mengelola operasi di atas.
