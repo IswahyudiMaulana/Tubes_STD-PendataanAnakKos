@@ -127,6 +127,10 @@ int main() {
         cout << "10. Tampil Komplain\n";
         cout << "11. Hapus Kos\n";
         cout << "12. Hapus Penghuni\n";
+        cout << "13. Cari Kos berdasarkan Lokasi\n";
+        cout << "14. Cari Kos berdasarkan Kategori\n";
+        cout << "15. Cari Kamar Penghuni\n";
+        cout << "16. Tampil Penghuni Nunggak\n";
         cout << "0. Keluar\n";
         cout << "Pilih: ";
         cin >> pilih;
@@ -294,6 +298,48 @@ int main() {
                     hapusPenghuni(LP, LK, namaPenghuni);
                     cout << "Penghuni berhasil dihapus.\n";
                 }
+                break;
+            }
+            case 13: {
+                // Cari Kos by Lokasi
+                system("cls");
+                string lokasi;
+                cout << "Masukkan Lokasi (contoh: Sukabirus / Sukapura): ";
+                cin >> lokasi;
+                cout << endl;
+                cariKosByLokasi(LK, lokasi);
+                break;
+            }
+            case 14: {
+                // Cari Kos by Kategori
+                system("cls");
+                string kategori;
+                cout << "Masukkan Kategori (Putra / Putri / Mix): ";
+                cin >> kategori;
+                cout << endl;
+                cariKosByKategori(LK, kategori);
+                break;
+            }
+            case 15: {
+                // Cari Kamar berdasarkan Nama Penghuni
+                system("cls");
+                string namaPenghuni;
+                cout << "Nama Penghuni: ";
+                cin >> namaPenghuni;
+                adr_kamar kmr = cariKamar(LK, namaPenghuni);
+                if (kmr == nullptr) {
+                    cout << "Penghuni \"" << namaPenghuni << "\" belum menempati kamar mana pun.\n";
+                } else {
+                    cout << "Ditemukan di Kamar Nomor: " << kmr->info.nomor << endl;
+                    cout << "Harga Kamar: " << kmr->info.harga << endl;
+                }
+                break;
+            }
+            case 16: {
+                // Tampil Penghuni yang Nunggak
+                system("cls");
+                cout << "=== Daftar Penghuni Belum Bayar ===\n\n";
+                tampilPenghuniNunggak(LP);
                 break;
             }
             case 0:

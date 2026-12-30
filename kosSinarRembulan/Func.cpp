@@ -321,16 +321,13 @@ void hapusPenghuni(List_penghuni &L, List_kos &k, string namaPenghuni){
 // SEARCH
 
 adr_kos cariKos(List_kos L, string namaKos){
-    adr_kos P;
+    adr_kos P = nullptr;
 
     P=L.first;
-    while(P!=nullptr){
-        if(P->info.nama ==namaKos ){
-            return P;
-        }
+    while(P!=nullptr && P->info.nama !=namaKos){
         P = P->next;
     }
-    return nullptr;
+    return P;
 };
 adr_kamar cariKamarByNomor(adr_kos K, string noKamar){
     adr_kamar p = nullptr;
@@ -361,32 +358,30 @@ adr_kamar cariKamar(List_kos L, string namaPenghuni){
     return p;
 }
 adr_penghuni cariPenghuni(List_penghuni L, string namaPenghuni){
-    adr_penghuni p;
+    adr_penghuni p = nullptr;
 
     p = L.first;
-    while (p != nullptr){
-        if (p->info.nama == namaPenghuni){
-            return p;
-        }
+    while (p != nullptr && p->info.nama != namaPenghuni){
         p = p->next;
     }
-    return nullptr;
+    return p;
 };
 
 bool cekAnggotaDiKos(adr_kos K, string namaPenghuni){
     adr_kamar P;
+    bool found = false;
 
     if(K!=nullptr){
         P = K->down;
-        while (P !=nullptr){
+        while (P !=nullptr && !found){
             if (P ->penghuni !=nullptr){
                 if(P->penghuni->info.nama == namaPenghuni){
-                    return true;
+                    found = true;
                 }
             }
             P=P->next;
         }
-        return false;
+        return found;
     }
     return false;
 };   
