@@ -92,7 +92,7 @@ void isiDataKos(Kos &data) {
     cin >> data.nama;
     cout << "Lokasi: "; 
     cin >> data.lokasi;
-    cout << "Kategori: "; 
+    cout << "Kategori (Putra, Putri, Mix): "; 
     cin >> data.kategori;
     cout << "Kontak: "; 
     cin >> data.kontak;
