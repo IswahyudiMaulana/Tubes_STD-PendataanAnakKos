@@ -144,7 +144,8 @@ int main() {
                 // B. Input Kamar ke Kos Tertentu
                 system("cls");
                 string namaKos;
-                cout << "Nama Kos: "; cin >> namaKos;
+                cout << "Nama Kos: "; 
+                cin >> namaKos;
                 adr_kos K = cariKos(LK, namaKos);
                 if (K == nullptr) {
                     cout << "Kos tidak ditemukan.\n";
@@ -179,9 +180,12 @@ int main() {
                 // D. Check-in Penghuni
                 system("cls");
                 string namaKos, noKamar, namaPenghuni;
-                cout << "Nama Kos: "; cin >> namaKos;
-                cout << "Nomor Kamar: "; cin >> noKamar;
-                cout << "Nama Penghuni: "; cin >> namaPenghuni;
+                cout << "Nama Kos: "; 
+                cin >> namaKos;
+                cout << "Nomor Kamar: "; 
+                cin >> noKamar;
+                cout << "Nama Penghuni: "; 
+                cin >> namaPenghuni;
 
                 adr_kos K = cariKos(LK, namaKos);
                 adr_penghuni P = cariPenghuni(LP, namaPenghuni);
@@ -199,9 +203,12 @@ int main() {
                 // E. Check-out Penghuni
                 system("cls");
                 string namaKos, noKamar, namaPenghuni;
-                cout << "Nama Kos: "; cin >> namaKos;
-                cout << "Nomor Kamar: "; cin >> noKamar;
-                cout << "Nama Penghuni: "; cin >> namaPenghuni;
+                cout << "Nama Kos: "; 
+                cin >> namaKos;
+                cout << "Nomor Kamar: "; 
+                cin >> noKamar;
+                cout << "Nama Penghuni: "; 
+                cin >> namaPenghuni;
 
                 adr_kos K = cariKos(LK, namaKos);
                 adr_penghuni P = cariPenghuni(LP, namaPenghuni);
@@ -243,7 +250,8 @@ int main() {
                 }
 
                 string namaKos;
-                cout << "Nama Kos: "; cin >> namaKos;
+                cout << "Nama Kos: "; 
+                cin >> namaKos;
                 adr_kos K = cariKos(LK, namaKos);
                 if (K == nullptr) {
                     cout << "Kos tidak ditemukan.\n";
@@ -262,7 +270,8 @@ int main() {
                 // Hapus Kos
                 system("cls");
                 string namaKos;
-                cout << "Nama Kos: "; cin >> namaKos;
+                cout << "Nama Kos: "; 
+                cin >> namaKos;
                 adr_kos K = cariKos(LK, namaKos);
                 if (K == nullptr) {
                     cout << "Kos tidak ditemukan.\n";
@@ -276,7 +285,8 @@ int main() {
                 // Hapus Penghuni
                 system("cls");
                 string namaPenghuni;
-                cout << "Nama Penghuni: "; cin >> namaPenghuni;
+                cout << "Nama Penghuni: "; 
+                cin >> namaPenghuni;
                 adr_penghuni P = cariPenghuni(LP, namaPenghuni);
                 if (P == nullptr) {
                     cout << "Penghuni tidak ditemukan.\n";
@@ -293,8 +303,8 @@ int main() {
                 cout << "Pilihan tidak valid.\n";
         }
 
-        // Tunggu input user (tekan tombol apa saja) sebelum layar di-clear
-        // dan kembali ke menu. Tidak perlu pause saat user memilih keluar (0).
+        // menunggu input user 
+        // dan kembali ke menu
         if (pilih != 0) {
             system("pause");
         }

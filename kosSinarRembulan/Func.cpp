@@ -58,7 +58,7 @@ int  kamarKosong(adr_kos K){
 
 adr_kos createElmKos(Kos data){
     adr_kos p;
-    p = new elmKos;
+    p = new elmKos; // alokasi
     
     p->info.jml_kamar = data.jml_kamar;
     p->info.kategori = data.kategori;
@@ -172,7 +172,7 @@ void insertPenghuniLast(List_penghuni &L, Penghuni data){
 }
 void tambahKamar(adr_kos K, elmKamar data){
     if (K == nullptr) return;
-    adr_kamar p = new elmKamar;
+    adr_kamar p = new elmKamar; // alokasi
     p->info = data.info;
     p->penghuni = nullptr;
     p->next = nullptr;
@@ -242,20 +242,21 @@ void hapusKamar(adr_kos K, string noKamar) {
             }
             P->next = nullptr;
             K->info.jml_kamar--;
-            delete P;
+            delete P; // delete itu dealokasi
         }
     }
 }
 
 void hapusSemuaKamar(adr_kos K){
-    if (K == nullptr) return;
-    adr_kamar room = K->down;
-    while (room != nullptr){
-        adr_kamar nextRoom = room->next;
-        delete room;
-        room = nextRoom;
+    if (K == nullptr) {        
+        adr_kamar room = K->down;
+        while (room != nullptr){
+            adr_kamar nextRoom = room->next;
+            delete room;
+            room = nextRoom;
+        }
+        K->down = nullptr;
     }
-    K->down = nullptr;
 }
 
 void hapusKos(List_kos &L, string namaKos){
@@ -388,7 +389,7 @@ bool cekAnggotaDiKos(adr_kos K, string namaPenghuni){
         return false;
     }
     return false;
-};     // telusuri K->down->next
+};   
 
 bool isNamaKosTerpakai(List_kos L, string namaKos){
     return cariKos(L, namaKos) != nullptr;
@@ -501,9 +502,10 @@ void tampilKomplain(List_penghuni L){ // menampilkan semua komplain yang ada di 
         p = p->next;
     }
 };
+
 void tampilSarana(Include s){
     string nama[7] = {"AC", "WiFi", "WC Dalam", "Kasur", "Water Heater", "Lemari", "Meja"};
-    bool nilai[7] = {s.ac, s.wifi, s.WC, s.kasur, s.waterHeater, s.lemari, s.meja};
+    bool nilai[7] = {s.ac, s.wifi, s.WC, s.kasur, s.waterHeater, s.lemari, s.meja}; // 1 untuk true dan 0 untuk false
     cout << "Fasilitas: ";
     for (int i = 0; i < 7; i++){
         if (nilai[i]) {

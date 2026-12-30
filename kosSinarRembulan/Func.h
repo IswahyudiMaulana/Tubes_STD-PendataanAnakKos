@@ -25,7 +25,8 @@ void tambahKamar(adr_kos K, elmKamar data);              // tambah kamar baru (k
 
 // kamar
 
-bool checkInPenghuni(List_kos LK, adr_kos K, string noKamar, adr_penghuni P);  // isi kamar dengan penghuni // return bool untuk mengecek apakah hasilnya berhasil atau gagal
+// return bool untuk mengecek apakah hasilnya berhasil atau gagal
+bool checkInPenghuni(List_kos LK, adr_kos K, string noKamar, adr_penghuni P);  // isi kamar dengan penghuni 
 bool checkOutPenghuni(adr_kos K, string noKamar, adr_penghuni p);  // kosongkan kamar / return bool untuk mengecek apakah hasilnya berhasil atau gagal
 
 // DELETE
@@ -40,13 +41,13 @@ adr_kos      cariKos(List_kos L, string namaKos);
 adr_kamar    cariKamar(List_kos L, string namaPenghuni);           // cari kamar di SELURUH kos berdasarkan nama penghuninya
 adr_kamar    cariKamarByNomor(adr_kos K, string noKamar);          // cari kamar di SATU kos berdasarkan nomor kamar
 adr_penghuni cariPenghuni(List_penghuni L, string namaPenghuni);
-bool         cekAnggotaDiKos(adr_kos K, string namaPenghuni);     // telusuri K->down->next
-bool         isNamaKosTerpakai(List_kos L, string namaKos);        // cek duplikat nama kos sebelum insert
-bool         isNamaPenghuniTerpakai(List_penghuni L, string namaPenghuni); // cek duplikat nama penghuni sebelum insert
-void         cariKosByLokasi(List_kos L, string lokasi);           // tampilkan semua kos di lokasi tertentu
-void         cariKosByKategori(List_kos L, string kategori);       // tampilkan semua kos dengan kategori tertentu
-void         tampilPenghuniNunggak(List_penghuni L);               // tampilkan semua penghuni yang belum bayar
-bool         isNunggak(Penghuni data);
+bool cekAnggotaDiKos(adr_kos K, string namaPenghuni);     // telusuri K->down->next
+bool isNamaKosTerpakai(List_kos L, string namaKos);        // cek duplikat nama kos sebelum insert
+bool isNamaPenghuniTerpakai(List_penghuni L, string namaPenghuni); // cek duplikat nama penghuni sebelum insert
+void cariKosByLokasi(List_kos L, string lokasi);           // tampilkan semua kos di lokasi tertentu
+void cariKosByKategori(List_kos L, string kategori);       // tampilkan semua kos dengan kategori tertentu
+void tampilPenghuniNunggak(List_penghuni L);               // tampilkan semua penghuni yang belum bayar
+bool isNunggak(Penghuni data);
 
 //
 int  totalPendapatan(List_kos L);           // jumlah pembayaran semua penghuni per kos
