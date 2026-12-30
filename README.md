@@ -20,4 +20,6 @@ Setiap kamar dalam list kamar memiliki pointer ke penghuni jika kamar tersebut t
 5. Check-out: Mengosongkan pointer penghuni di node kamar dan menandai kamar sebagai kosong.
 6. Hapus data: Menghapus node kos atau penghuni dari list masing-masing dengan menjaga koneksi pointer prev dan next agar list tetap terhubung.
 
+## Arsitektur / Model Linked List (MLL)
+
 Program menggunakan menu berbasis switch-case untuk mengelola operasi di atas.
